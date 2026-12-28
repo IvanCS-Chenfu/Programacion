@@ -48,7 +48,7 @@ La instalación real es opcional y debe hacerse solo en una VM Ubuntu 24.04 dese
 bash 3_gestionar_paquetes_y_archivos.sh --instalar-y-retirar
 ```
 
-La opción exige escribir `INSTALAR`, no continúa si `tree` ya estaba instalado y deja que APT muestre el plan y pida confirmación tanto al instalar como al retirar. No uses esta opción en un sistema que quieras conservar. Si una interrupción deja `tree` instalado, el script avisa y muestra cómo retirarlo. `apt-get remove` quita el programa, pero conserva los archivos de configuración si los hubiera; `purge` es otra operación y no forma parte de esta práctica.
+La opción exige escribir `INSTALAR`, no continúa si `tree` ya estaba instalado y deja que APT muestre el plan y pida confirmación tanto al instalar como al retirar. No uses esta opción en un sistema que quieras conservar. Si una interrupción deja `tree` instalado o en un estado parcial, el script avisa y muestra cómo inspeccionarlo y retirarlo. `apt-get remove` quita el programa, pero conserva los archivos de configuración si los hubiera; `purge` es otra operación y no forma parte de esta práctica.
 
 Requiere Bash, APT, `dpkg-query`, GNU `tar`, `gzip`, `diff` y utilidades habituales de Ubuntu. La parte de APT depende de que el índice local incluya un candidato para `tree`; el script no ejecuta `apt update` automáticamente.
 

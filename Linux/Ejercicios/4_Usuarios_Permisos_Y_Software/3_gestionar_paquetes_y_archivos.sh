@@ -27,9 +27,15 @@ paquete_instalado() {
     [[ $estado == ii* ]]
 }
 
+paquete_en_instalacion() {
+    local estado
+    estado=$(dpkg-query -W -f='${db:Status-Abbrev}' tree 2>/dev/null || true)
+    [[ $estado == i* ]]
+}
+
 limpiar() {
-    if (( intento_instalar )) && paquete_instalado; then
-        printf 'Aviso: tree sigue instalado; si la ejecución se interrumpió, retíralo con: sudo apt-get remove tree\n' >&2
+    if (( intento_instalar )) && paquete_en_instalacion; then
+        printf 'Aviso: tree sigue instalado o en un estado parcial; inspecciónalo con dpkg-query y retíralo con sudo apt-get remove tree.\n' >&2
     fi
     rm -rf -- "$laboratorio"
 }
@@ -87,8 +93,8 @@ if (( modo_instalar )); then
     tree --version
     printf '\nRetirando el paquete de práctica:\n'
     sudo apt-get remove tree
-    if paquete_instalado; then
-        printf 'tree continúa instalado; retíralo manualmente con sudo apt-get remove tree.\n' >&2
+    if paquete_en_instalacion; then
+        printf 'tree continúa instalado o en un estado parcial; retíralo manualmente con sudo apt-get remove tree.\n' >&2
         exit 1
     fi
     intento_instalar=0
