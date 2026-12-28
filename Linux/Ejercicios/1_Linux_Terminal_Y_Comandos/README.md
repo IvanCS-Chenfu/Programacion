@@ -77,3 +77,7 @@ Necesitas Bash y una terminal interactiva. En Ubuntu, `mktemp`, `env` y `rm` est
 6. Escribe `exit` para cerrar la sesión y dejar que el script retire el laboratorio temporal.
 
 En una sesión corriente, el momento en que aparecen las alternativas depende de la configuración de Readline; el laboratorio fija una opción para que se vean en la primera Tab. El historial es de esa sesión temporal, no el historial personal. Ninguna orden de la secuencia necesita `sudo`.
+
+## Vídeo integrado del apartado 1
+
+El [guion del vídeo](guion_video_apartado_1.md) integra la consulta de ayuda de 1.2 con el autocompletado, el historial y la revisión segura de 1.3. La grabación queda pendiente.
