@@ -32,6 +32,28 @@ No usa `sudo` ni cambia archivos externos. Para observar las denegaciones, ejec�
 
 La figura [2_matriz_permisos_archivos_directorios.svg](../../Figuras/4_Usuarios_Permisos_Y_Software/2_matriz_permisos_archivos_directorios.svg) compara qué significan `r`, `w` y `x` para archivos y directorios.
 
+## 4.3. Paquetes y archivos comprimidos
+
+Ejecuta la consulta de APT y el laboratorio de `tar`:
+
+```bash
+bash 3_gestionar_paquetes_y_archivos.sh
+```
+
+El modo normal consulta la versión candidata y la procedencia de `tree`, muestra su estado instalado y simula la instalación con `apt-get -s`; no modifica paquetes. Después crea un archivo `.tar` y otro `.tar.gz` con datos de ejemplo, lista ambos, extrae el comprimido en otra carpeta temporal y compara el resultado con el origen. Todo el laboratorio de archivos se elimina al salir.
+
+La instalación real es opcional y debe hacerse solo en una VM Ubuntu 24.04 desechable:
+
+```bash
+bash 3_gestionar_paquetes_y_archivos.sh --instalar-y-retirar
+```
+
+La opción exige escribir `INSTALAR`, no continúa si `tree` ya estaba instalado y deja que APT muestre el plan y pida confirmación tanto al instalar como al retirar. No uses esta opción en un sistema que quieras conservar. Si una interrupción deja `tree` instalado, el script avisa y muestra cómo retirarlo. `apt-get remove` quita el programa, pero conserva los archivos de configuración si los hubiera; `purge` es otra operación y no forma parte de esta práctica.
+
+Requiere Bash, APT, `dpkg-query`, GNU `tar`, `gzip`, `diff` y utilidades habituales de Ubuntu. La parte de APT depende de que el índice local incluya un candidato para `tree`; el script no ejecuta `apt update` automáticamente.
+
+Para comprobar el manejo de argumentos, `bash 3_gestionar_paquetes_y_archivos.sh --argumento-invalido` muestra el uso y termina con estado `2`; no inicia APT ni modifica el sistema.
+
 ### Guion breve para el vídeo del apartado 4
 
 1. Ejecuta el script como cuenta normal y señala la identidad que muestra `id`.
