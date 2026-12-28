@@ -1,61 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="650" viewBox="0 0 1320 650" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="720" viewBox="0 0 1380 720" role="img" aria-labelledby="title desc">
   <title id="title">Modelo simplificado de una sesión Linux</title>
-  <desc id="desc">Ubuntu integra el kernel y herramientas de usuario. La persona interactúa mediante una terminal, que presenta entrada y salida. Bash interpreta órdenes y lanza programas; estos pueden solicitar servicios al kernel.</desc>
+  <desc id="desc">La persona escribe en un emulador de terminal, que muestra la entrada y la salida de Bash. Bash puede gestionar una orden internamente o lanzar un programa externo. Bash y los programas pueden usar servicios del kernel. Ubuntu integra estos componentes, aunque el emulador gráfico es opcional.</desc>
   <defs>
     <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
       <path d="M1,1 L11,6 L1,11 z" fill="#334155" />
     </marker>
     <style>
       .title { font: 700 30px sans-serif; fill: #172554; }
-      .label { font: 700 22px sans-serif; fill: #172033; }
+      .label { font: 700 21px sans-serif; fill: #172033; }
       .body { font: 17px sans-serif; fill: #334155; }
       .small { font: 15px sans-serif; fill: #475569; }
       .box { stroke: #334155; stroke-width: 2; rx: 14; }
       .flow { stroke: #334155; stroke-width: 3; fill: none; marker-end: url(#arrow); }
-      .return { stroke: #64748b; stroke-width: 2.5; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .service { stroke: #64748b; stroke-width: 2.5; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrow); }
     </style>
   </defs>
 
-  <rect width="1320" height="650" fill="#f8fafc" />
+  <rect width="1380" height="720" fill="#f8fafc" />
   <text x="52" y="58" class="title">¿Qué ocurre al trabajar en una terminal?</text>
 
-  <rect x="40" y="92" width="1240" height="500" rx="24" fill="#fff" stroke="#7c3aed" stroke-width="3" />
-  <rect x="68" y="76" width="220" height="38" rx="10" fill="#7c3aed" />
-  <text x="86" y="102" font="700 20px sans-serif" fill="#fff">Ubuntu (distribución)</text>
-  <text x="80" y="140" class="small">Integra el kernel y herramientas; el conjunto concreto depende de la edición y la instalación.</text>
+  <rect x="40" y="100" width="1300" height="570" rx="24" fill="#fff" stroke="#7c3aed" stroke-width="3" />
+  <rect x="68" y="82" width="300" height="40" rx="10" fill="#7c3aed" />
+  <text x="86" y="109" font="700 20px sans-serif" fill="#fff">Ubuntu 24.04 (distribución)</text>
+  <text x="80" y="151" class="small">Integra el kernel y herramientas de usuario; el emulador gráfico de terminal puede variar o no estar instalado.</text>
 
-  <rect x="75" y="220" width="190" height="125" class="box" fill="#e0f2fe" />
-  <text x="170" y="260" text-anchor="middle" class="label">Persona</text>
-  <text x="170" y="292" text-anchor="middle" class="body">escribe y observa</text>
+  <rect x="75" y="250" width="170" height="125" class="box" fill="#e0f2fe" />
+  <text x="160" y="293" text-anchor="middle" class="label">Persona</text>
+  <text x="160" y="325" text-anchor="middle" class="body">escribe y observa</text>
 
-  <rect x="335" y="200" width="205" height="165" class="box" fill="#dcfce7" />
-  <text x="437" y="244" text-anchor="middle" class="label">Terminal</text>
-  <text x="437" y="276" text-anchor="middle" class="body">presenta texto</text>
-  <text x="437" y="307" text-anchor="middle" class="small">entrada y salida</text>
+  <rect x="330" y="235" width="235" height="155" class="box" fill="#dcfce7" />
+  <text x="447" y="278" text-anchor="middle" class="label">Emulador de terminal</text>
+  <text x="447" y="311" text-anchor="middle" class="body">presenta la sesión</text>
+  <text x="447" y="341" text-anchor="middle" class="small">entrada y salida de texto</text>
 
-  <rect x="620" y="200" width="205" height="165" class="box" fill="#fef3c7" />
-  <text x="722" y="244" text-anchor="middle" class="label">Bash (shell)</text>
-  <text x="722" y="276" text-anchor="middle" class="body">interpreta la línea</text>
-  <text x="722" y="307" text-anchor="middle" class="small">y organiza la ejecución</text>
+  <rect x="650" y="235" width="240" height="155" class="box" fill="#fef3c7" />
+  <text x="770" y="278" text-anchor="middle" class="label">Bash (shell)</text>
+  <text x="770" y="311" text-anchor="middle" class="body">separa e interpreta la línea</text>
+  <text x="770" y="341" text-anchor="middle" class="small">y resuelve el nombre de la orden</text>
 
-  <rect x="905" y="200" width="205" height="165" class="box" fill="#ffe4e6" />
-  <text x="1007" y="244" text-anchor="middle" class="label">Programa</text>
-  <text x="1007" y="276" text-anchor="middle" class="body">realiza una tarea</text>
-  <text x="1007" y="307" text-anchor="middle" class="small">por ejemplo, `uname`</text>
+  <rect x="1000" y="180" width="275" height="115" class="box" fill="#e0f2fe" />
+  <text x="1137" y="220" text-anchor="middle" class="label">Orden interna de Bash</text>
+  <text x="1137" y="253" text-anchor="middle" class="body">por ejemplo, el builtin `cd`</text>
 
-  <rect x="970" y="435" width="240" height="105" class="box" fill="#ede9fe" />
-  <text x="1090" y="478" text-anchor="middle" class="label">Kernel Linux</text>
-  <text x="1090" y="510" text-anchor="middle" class="small">gestiona recursos y servicios</text>
+  <rect x="1000" y="345" width="275" height="115" class="box" fill="#ffe4e6" />
+  <text x="1137" y="385" text-anchor="middle" class="label">Programa externo</text>
+  <text x="1137" y="418" text-anchor="middle" class="body">por ejemplo, `uname`</text>
 
-  <path d="M265 282 H326" class="flow" />
-  <path d="M540 282 H611" class="flow" />
-  <path d="M825 282 H896" class="flow" />
-  <path d="M1008 365 C1008 395 1050 400 1070 426" class="flow" />
-  <text x="1055" y="395" class="small">solicita servicios</text>
+  <rect x="700" y="525" width="575" height="105" class="box" fill="#ede9fe" />
+  <text x="987" y="568" text-anchor="middle" class="label">Kernel Linux</text>
+  <text x="987" y="599" text-anchor="middle" class="small">ofrece servicios que pueden usar Bash y los programas</text>
 
-  <path d="M995 445 C925 418 895 398 905 350" class="return" />
-  <path d="M905 337 C790 390 670 390 540 337" class="return" />
-  <text x="668" y="440" class="small">la salida vuelve por la sesión hasta la terminal</text>
+  <path d="M245 312 H321" class="flow" />
+  <path d="M565 312 H641" class="flow" />
+  <path d="M890 270 C930 245 955 237 991 237" class="flow" />
+  <path d="M890 355 C930 383 955 402 991 402" class="flow" />
+  <path d="M1137 460 V516" class="service" />
+  <path d="M1000 260 C940 330 860 425 820 516" class="service" />
 
-  <text x="80" y="565" class="small">Esquema simplificado: no toda orden lanza un programa externo y una terminal gráfica es opcional en algunos sistemas Linux.</text>
+  <text x="80" y="650" class="small">La salida de Bash y de los programas se muestra en la terminal. Una orden interna no necesita lanzar un programa externo.</text>
 </svg>
