@@ -21,3 +21,36 @@ bash 1_identificar_entorno.sh
 En Ubuntu 24.04 se espera una salida con `Ubuntu 24.04...`, `Linux` y una versión de Bash. Los valores del kernel y de Bash dependen del sistema donde se ejecute.
 
 El resultado identifica el intérprete de este script, que es Bash porque se invoca con `bash`. No demuestra qué shell interactiva abrió la terminal ni identifica la aplicación de terminal gráfica. El diagrama de la wiki explica esas piezas y su relación.
+
+## 1.2. Consultar comandos y ayuda
+
+`2_consultar_comandos_y_ayuda.sh` compara un builtin de Bash (`cd`) con un programa externo (`ls`). No modifica archivos.
+
+### Ejecución
+
+```bash
+bash 2_consultar_comandos_y_ayuda.sh
+```
+
+### Qué observar
+
+- `type -a cd` identifica `cd` como builtin; `help cd` muestra la ayuda que Bash incorpora para ese comando.
+- `type -a ls` muestra cómo se resuelve `ls` dentro del script. La ruta concreta puede variar según la instalación.
+- `help ls` termina con estado distinto de cero porque Bash no tiene ayuda integrada para ese programa. El script captura ese resultado y continúa.
+- `ls --help` presenta la ayuda que proporciona `ls`; su contenido y formato dependen de la implementación instalada. La lista es extensa: busca primero la forma general de uso y luego las opciones que te interesen.
+- `printf '<%s>\n' 'archivo con espacios'` muestra el argumento entre delimitadores. Las comillas hacen que Bash lo entregue como una sola palabra.
+
+### Resultado esperado y comprobación
+
+En Ubuntu, `type -a cd` debe identificar un builtin y `type -a ls` debe mostrar una ruta ejecutable, que puede variar. `help ls` imprime un diagnóstico en el error estándar; es el caso esperado y el script sigue hasta completar la demostración. La última línea debe ser `<archivo con espacios>`.
+
+Puedes comprobar por separado el tipo que Bash asigna a cada nombre:
+
+```bash
+type -t cd
+type -t ls
+```
+
+En la configuración habitual de Ubuntu, la primera orden responde `builtin` y la segunda `file`.
+
+Para comprobar aliases de la propia sesión, ejecuta `type -a ls` directamente en una terminal interactiva. El script se ejecuta en una sesión Bash no interactiva y puede no cargar los aliases personales.
