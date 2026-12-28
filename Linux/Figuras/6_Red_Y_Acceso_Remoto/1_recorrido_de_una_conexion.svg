@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Recorrido de una conexión de red</title>
+  <desc id="desc">Muestra la resolución del nombre a una dirección IPv4, la selección de ruta, la conexión TCP a un puerto y la respuesta de la aplicación, con una comprobación independiente para cada etapa.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #40506a; }
+      .head { font-size: 19px; font-weight: 700; fill: #fff; }
+      .cardtitle { font-size: 18px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 14px; fill: #40506a; }
+      .tag { font-size: 15px; font-weight: 700; fill: #174b84; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#587294"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#f4f7fb"/>
+  <text x="56" y="58" class="title">Del nombre al servicio</text>
+  <text x="56" y="88" class="sub">Comprueba cada capa en orden; superar una etapa no garantiza la siguiente.</text>
+
+  <rect x="55" y="126" width="1090" height="365" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <rect x="55" y="126" width="1090" height="48" rx="15" fill="#263b5b"/>
+  <text x="80" y="157" class="head">Recorrido del cliente hacia el servicio</text>
+
+  <rect x="75" y="220" width="170" height="145" rx="13" fill="#fff4df" stroke="#e1c98d" stroke-width="2"/>
+  <text x="93" y="252" class="cardtitle">1 · Nombre</text>
+  <text x="93" y="281" class="body">¿A qué dirección</text>
+  <text x="93" y="305" class="body">se resuelve?</text>
+  <text x="93" y="343" class="tag">getent ahostsv4</text>
+
+  <line x1="253" y1="292" x2="287" y2="292" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="295" y="220" width="170" height="145" rx="13" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="313" y="252" class="cardtitle">2 · Dirección</text>
+  <text x="313" y="281" class="body">IPv4 que devuelve</text>
+  <text x="313" y="305" class="body">la resolución</text>
+  <text x="313" y="343" class="tag">destino IP</text>
+
+  <line x1="473" y1="292" x2="507" y2="292" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="515" y="220" width="170" height="145" rx="13" fill="#f0eafa" stroke="#cbbbe1" stroke-width="2"/>
+  <text x="533" y="252" class="cardtitle">3 · Ruta</text>
+  <text x="533" y="281" class="body">¿Qué salida calcula</text>
+  <text x="533" y="305" class="body">el kernel?</text>
+  <text x="533" y="343" class="tag">ip route get</text>
+
+  <line x1="693" y1="292" x2="727" y2="292" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="735" y="220" width="170" height="145" rx="13" fill="#e9f5ed" stroke="#b6d7bf" stroke-width="2"/>
+  <text x="753" y="252" class="cardtitle">4 · Puerto TCP</text>
+  <text x="753" y="281" class="body">¿Se establece la</text>
+  <text x="753" y="305" class="body">conexión?</text>
+  <text x="753" y="343" class="tag">cliente TCP</text>
+
+  <line x1="913" y1="292" x2="947" y2="292" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="955" y="220" width="170" height="145" rx="13" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="973" y="252" class="cardtitle">5 · Aplicación</text>
+  <text x="973" y="281" class="body">¿Responde con</text>
+  <text x="973" y="305" class="body">el protocolo?</text>
+  <text x="973" y="343" class="tag">prueba de app</text>
+
+  <rect x="80" y="401" width="1018" height="60" rx="10" fill="#eef2f7"/>
+  <text x="102" y="427" class="cardtitle">Lectura</text>
+  <text x="211" y="427" class="body">TCP abierto no demuestra que la aplicación responda al protocolo esperado.</text>
+  <text x="102" y="450" class="small">Cada comprobación acota una etapa; no atribuyas el fallo automáticamente a DNS ni a la aplicación.</text>
+
+  <rect x="55" y="522" width="1090" height="126" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <text x="82" y="557" class="cardtitle">Ejemplo local de práctica</text>
+  <text x="82" y="588" class="body">localhost → 127.0.0.1 → ruta local → puerto 18765 → servicio de una conexión</text>
+  <text x="82" y="619" class="small">Resolver el nombre y calcular la ruta no prueba que haya un proceso escuchando en el puerto.</text>
+</svg>
