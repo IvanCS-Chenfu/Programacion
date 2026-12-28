@@ -28,4 +28,18 @@ Requiere Bash, las utilidades GNU empleadas y `cmp` (paquete `diffutils` en Ubun
 less README.md
 ```
 
-Pulsa `q` para salir. El [guion del vídeo integrado](guion_video_apartado_2.md) enlaza esta secuencia con las rutas de 2.1; la grabación queda pendiente.
+Pulsa `q` para salir.
+
+## 2.3. Patrones, enlaces y metadatos
+
+Ejecuta la demostración:
+
+```bash
+bash 3_patrones_enlaces_y_metadatos.sh
+```
+
+El script fija las opciones de globbing para que el resultado sea predecible, muestra qué nombres coinciden con `*.txt`, crea un enlace simbólico y uno duro, compara los metadatos y comprueba su comportamiento al retirar el nombre original. Todo ocurre en un laboratorio temporal que se elimina al salir.
+
+La figura [3_patrones_enlaces_y_metadatos.svg](../../Figuras/2_Sistema_De_Archivos_Y_Operaciones_Con_Archivos/3_patrones_enlaces_y_metadatos.svg) contrapone la expansión de nombres con las dos relaciones de enlace y señala los metadatos mostrados por `stat`.
+
+El [guion del vídeo integrado](guion_video_apartado_2.md) enlaza las prácticas 2.1–2.3; la grabación queda pendiente.

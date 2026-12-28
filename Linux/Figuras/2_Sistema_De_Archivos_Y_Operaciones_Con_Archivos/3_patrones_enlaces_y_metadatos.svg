@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+  <title id="title">Expansión de patrones y diferencia entre enlaces</title>
+  <desc id="desc">Arriba, Bash convierte el patrón sin comillas *.txt en dos nombres y deja fuera un archivo oculto; entre comillas, el patrón queda literal. Abajo, dos nombres de archivo comparten un inode mediante enlace duro, mientras que un enlace simbólico tiene su propio objeto y guarda una ruta al nombre original.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#425466"/>
+    </marker>
+    <marker id="flecha-azul" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1769aa"/>
+    </marker>
+    <marker id="flecha-verde" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16794b"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #17212b; }
+      .titulo { font-size: 29px; font-weight: 700; }
+      .seccion { font-size: 20px; font-weight: 700; }
+      .label { font-size: 14px; fill: #34495e; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 15px; }
+      .box { fill: #f3f6f9; stroke: #425466; stroke-width: 2; }
+      .file { fill: #fff3cd; stroke: #8a6500; stroke-width: 2; }
+      .hidden { fill: #f4edff; stroke: #6941a5; stroke-width: 2; }
+      .hard { fill: #e8f6ef; stroke: #16794b; stroke-width: 2; }
+      .sym { fill: #e8f3fc; stroke: #1769aa; stroke-width: 2; }
+      .inode { fill: #f2f4f7; stroke: #425466; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="1120" height="680" rx="18" fill="#ffffff"/>
+  <text x="48" y="52" class="titulo">Nombres, patrones y enlaces</text>
+
+  <rect x="34" y="76" width="1052" height="238" rx="14" fill="#f8fafc" stroke="#d5dde5"/>
+  <text x="58" y="110" class="seccion">1. Bash expande el patrón antes de ejecutar la orden</text>
+  <rect x="60" y="135" width="196" height="48" rx="9" class="box"/>
+  <text x="158" y="165" text-anchor="middle" class="mono">*.txt</text>
+  <path d="M 257 159 H 337" stroke="#425466" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <rect x="350" y="125" width="205" height="68" rx="10" fill="#edf2f7" stroke="#425466" stroke-width="2"/>
+  <text x="452" y="153" text-anchor="middle" class="label" font-weight="700">Bash busca nombres</text>
+  <text x="452" y="176" text-anchor="middle" class="label">en el directorio actual</text>
+  <path d="M 556 159 H 623" stroke="#425466" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <rect x="637" y="127" width="208" height="44" rx="9" class="file"/>
+  <text x="741" y="155" text-anchor="middle" class="mono">informe.txt</text>
+  <rect x="637" y="181" width="208" height="44" rx="9" class="file"/>
+  <text x="741" y="209" text-anchor="middle" class="mono">notas con espacios.txt</text>
+  <rect x="637" y="235" width="208" height="44" rx="9" class="hidden"/>
+  <text x="741" y="263" text-anchor="middle" class="mono">.ajustes.txt</text>
+  <path d="M 845 149 H 906" stroke="#16794b" stroke-width="2.5" marker-end="url(#flecha-verde)"/>
+  <path d="M 845 203 C 880 203, 882 175, 906 167" fill="none" stroke="#16794b" stroke-width="2.5" marker-end="url(#flecha-verde)"/>
+  <rect x="919" y="137" width="145" height="48" rx="9" class="hard"/>
+  <text x="991" y="167" text-anchor="middle" class="mono">printf recibe</text>
+  <text x="60" y="286" class="label">Por defecto, *.txt no incluye .ajustes.txt; entre comillas, el patrón permanece literal.</text>
+  <text x="60" y="305" class="label">Sin coincidencias, Bash suele conservar el patrón; nullglob y failglob cambian ese comportamiento.</text>
+
+  <rect x="34" y="334" width="1052" height="314" rx="14" fill="#f8fafc" stroke="#d5dde5"/>
+  <text x="58" y="370" class="seccion">2. Dos nombres pueden compartir inode; un enlace simbólico guarda una ruta</text>
+  <rect x="72" y="412" width="220" height="56" rx="10" class="hard"/>
+  <text x="182" y="446" text-anchor="middle" class="mono">objetivo.txt</text>
+  <rect x="72" y="499" width="220" height="56" rx="10" class="hard"/>
+  <text x="182" y="533" text-anchor="middle" class="mono">alias_duro.txt</text>
+  <path d="M 292 440 C 352 440, 357 470, 409 476 M 292 527 C 352 527, 357 494, 409 488" fill="none" stroke="#16794b" stroke-width="3" marker-end="url(#flecha-verde)"/>
+  <rect x="423" y="432" width="252" height="104" rx="12" class="inode"/>
+  <text x="549" y="462" text-anchor="middle" class="seccion">Mismo inode</text>
+  <text x="549" y="490" text-anchor="middle" class="label">metadatos y contenido</text>
+  <text x="549" y="514" text-anchor="middle" class="label">compartidos por ambos nombres</text>
+  <rect x="72" y="573" width="220" height="60" rx="10" class="sym"/>
+  <text x="182" y="598" text-anchor="middle" class="mono">acceso_simbolico.txt</text>
+  <text x="182" y="620" text-anchor="middle" class="label">tiene inode propio</text>
+  <path d="M 292 603 C 355 603, 365 552, 409 519" fill="none" stroke="#1769aa" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#flecha-azul)"/>
+  <text x="319" y="625" class="label">ruta «objetivo.txt»</text>
+  <rect x="739" y="432" width="300" height="104" rx="12" class="sym"/>
+  <text x="889" y="463" text-anchor="middle" class="seccion">Metadatos con stat</text>
+  <text x="889" y="491" text-anchor="middle" class="label">inode, tamaño, permisos, fechas</text>
+  <text x="889" y="515" text-anchor="middle" class="label">pueden variar según el objeto consultado</text>
+  <path d="M 676 484 H 726" stroke="#425466" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="423" y="570" class="label">Al borrar objetivo.txt, alias_duro.txt aún permite leer el mismo inode.</text>
+  <text x="423" y="594" class="label">acceso_simbolico.txt queda roto porque la ruta guardada ya no existe.</text>
+</svg>
