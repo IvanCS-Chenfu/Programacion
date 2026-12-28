@@ -54,3 +54,26 @@ type -t ls
 En la configuración habitual de Ubuntu, la primera orden responde `builtin` y la segunda `file`.
 
 Para comprobar aliases de la propia sesión, ejecuta `type -a ls` directamente en una terminal interactiva. El script se ejecuta en una sesión Bash no interactiva y puede no cargar los aliases personales.
+
+## 1.3. Historial y completado en una sesión temporal
+
+`3_practicar_historial_y_completado.sh` crea tres archivos de ejemplo en una carpeta temporal y abre una sesión Bash interactiva sin cargar la configuración personal. Activa una opción de Readline para mostrar las coincidencias ambiguas de forma consistente. La sesión usa un archivo de historial temporal; al escribir `exit` o cerrar la sesión, el script elimina la carpeta de práctica.
+
+### Ejecución
+
+```bash
+bash 3_practicar_historial_y_completado.sh
+```
+
+Necesitas Bash y una terminal interactiva. En Ubuntu, `mktemp`, `env` y `rm` están disponibles para preparar y retirar el entorno temporal; no se requieren privilegios administrativos.
+
+### Secuencia de práctica
+
+1. Ejecuta `pwd` y `ls` para reconocer dónde estás y qué archivos hay.
+2. Escribe `ls rep` y pulsa Tab. Bash extiende el prefijo común y muestra las coincidencias `reporte_borrador.txt` y `reporte_final.txt`; el prefijo todavía no basta para elegir una. Pulsa Ctrl+A y luego Ctrl+K para vaciar esa línea incompleta.
+3. Escribe `cat reporte_f`, pulsa Tab y luego Intro. Debe completarse `reporte_final.txt` y mostrarse `Informe final de práctica.`
+4. Escribe `history` y usa ↑ para recuperar una orden. Inspecciónala antes de Intro. Como error seguro, prueba `cat archivo_inexistente.txt` y observa el diagnóstico sin que cambie ningún archivo.
+5. Ejecuta `cd /tmp` y después `pwd`. Usa ↑ hasta recuperar `cat reporte_final.txt`; la orden es relativa al directorio anterior. No la ejecutes: vacíala con Ctrl+A y Ctrl+K.
+6. Escribe `exit` para cerrar la sesión y dejar que el script retire el laboratorio temporal.
+
+En una sesión corriente, el momento en que aparecen las alternativas depende de la configuración de Readline; el laboratorio fija una opción para que se vean en la primera Tab. El historial es de esa sesión temporal, no el historial personal. Ninguna orden de la secuencia necesita `sudo`.
