@@ -56,3 +56,28 @@ El script no escribe archivos ni cambia el sistema. Reúne una instantánea de p
 4. Prueba una ruta inexistente: debe informar del error y terminar con estado 2.
 
 **Criterio de comprobación:** explicar qué entidad mide cada salida y evitar atribuir el síntoma a una sola cifra.
+
+## 5.3. Diagnóstico basado en evidencia
+
+Ejecuta el caso reproducible:
+
+```bash
+bash 3_diagnosticar_fallo_controlado.sh
+```
+
+El script crea un directorio temporal propio, comprueba un archivo de configuración ausente y registra la hora, fase, código de salida y mensaje. Después añade la configuración esperada y repite la misma comprobación. La trampa de salida elimina el directorio temporal incluso si la práctica se interrumpe.
+
+Este caso no inicia un servicio real ni escribe en el journal del sistema. Sirve para ensayar el recorrido de diagnóstico; `journalctl` se consulta por separado y solo aporta entradas que existan y sean accesibles para el usuario.
+
+### Ficha para registrar una investigación
+
+| Campo | Anotación |
+|---|---|
+| Síntoma y paso que lo reproduce | ¿Qué falla y qué comando o acción lo provoca? |
+| Hora, usuario y contexto | ¿Cuándo ocurre, con qué identidad y en qué entorno? |
+| Evidencia | Mensaje, código de salida, estado, recurso o registro pertinente. |
+| Hipótesis | ¿Qué condición explicaría esa evidencia? |
+| Prueba controlada | ¿Qué única condición se cambia o comprueba? |
+| Resultado y siguiente paso | ¿Se confirmó? ¿Qué evidencia se conserva o qué hipótesis se revisa? |
+
+**Criterio de comprobación:** el primer control debe registrar estado 2 por configuración ausente; después de corregirla, la misma comprobación debe registrar estado 0. La práctica no debe dejar archivos temporales ni alterar servicios reales.

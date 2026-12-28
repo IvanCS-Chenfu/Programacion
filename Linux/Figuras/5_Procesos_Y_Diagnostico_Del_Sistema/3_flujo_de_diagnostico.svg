@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">Diagnóstico con evidencia en Linux</title>
+  <desc id="desc">Relaciona el contexto de un proceso y sus registros con un flujo que parte del síntoma, reúne evidencia, formula una hipótesis, realiza una prueba controlada y verifica el resultado.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #40506a; }
+      .head { font-size: 19px; font-weight: 700; fill: #fff; }
+      .cardtitle { font-size: 18px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 14px; fill: #40506a; }
+      .tag { font-size: 14px; font-weight: 700; fill: #174b84; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#587294"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="780" fill="#f4f7fb"/>
+  <text x="56" y="58" class="title">Diagnóstico con evidencia</text>
+  <text x="56" y="88" class="sub">Anota el contexto y comprueba una hipótesis cambiando una condición cada vez.</text>
+
+  <rect x="55" y="120" width="520" height="206" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <rect x="55" y="120" width="520" height="46" rx="15" fill="#263b5b"/>
+  <text x="79" y="150" class="head">Contexto del proceso</text>
+  <rect x="82" y="190" width="180" height="74" rx="11" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="100" y="218" class="cardtitle">Padre · PID 120</text>
+  <text x="100" y="244" class="small">proceso que lo lanzó</text>
+  <line x1="270" y1="227" x2="333" y2="227" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="344" y="190" width="204" height="74" rx="11" fill="#e9f5ed" stroke="#b6d7bf" stroke-width="2"/>
+  <text x="362" y="218" class="cardtitle">Hijo · PID 340</text>
+  <text x="362" y="244" class="small">PPID 120 · STAT S</text>
+  <text x="82" y="297" class="tag">ps: PID · PPID · estado · comando</text>
+
+  <rect x="595" y="120" width="550" height="206" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <rect x="595" y="120" width="550" height="46" rx="15" fill="#263b5b"/>
+  <text x="619" y="150" class="head">Contexto del registro</text>
+  <text x="623" y="198" class="body">hora y periodo · unidad o proceso · mensaje</text>
+  <text x="623" y="230" class="body">código de salida · usuario · arranque</text>
+  <rect x="623" y="254" width="494" height="43" rx="9" fill="#eef2f7"/>
+  <text x="642" y="281" class="tag">journalctl -b -u UNIDAD --since "10 minutes ago"</text>
+
+  <rect x="55" y="350" width="1090" height="365" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <rect x="55" y="350" width="1090" height="46" rx="15" fill="#263b5b"/>
+  <text x="79" y="380" class="head">Un ciclo de investigación</text>
+
+  <rect x="77" y="430" width="174" height="122" rx="12" fill="#fff4df" stroke="#e1c98d" stroke-width="2"/>
+  <text x="96" y="460" class="cardtitle">Síntoma</text>
+  <text x="96" y="488" class="body">qué · cuándo</text>
+  <text x="96" y="513" class="body">usuario · mensaje</text>
+
+  <line x1="255" y1="491" x2="284" y2="491" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="292" y="430" width="174" height="122" rx="12" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="311" y="460" class="cardtitle">Evidencia</text>
+  <text x="311" y="488" class="body">estado · salida</text>
+  <text x="311" y="513" class="body">recursos · registros</text>
+
+  <line x1="470" y1="491" x2="499" y2="491" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="507" y="430" width="174" height="122" rx="12" fill="#f0eafa" stroke="#cbbbe1" stroke-width="2"/>
+  <text x="526" y="460" class="cardtitle">Hipótesis</text>
+  <text x="526" y="488" class="body">explica una</text>
+  <text x="526" y="513" class="body">evidencia concreta</text>
+
+  <line x1="685" y1="491" x2="714" y2="491" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="722" y="430" width="174" height="122" rx="12" fill="#e9f5ed" stroke="#b6d7bf" stroke-width="2"/>
+  <text x="741" y="460" class="cardtitle">Prueba</text>
+  <text x="741" y="488" class="body">cambia una</text>
+  <text x="741" y="513" class="body">condición</text>
+
+  <line x1="900" y1="491" x2="929" y2="491" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="937" y="430" width="174" height="122" rx="12" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="956" y="460" class="cardtitle">Verificación</text>
+  <text x="956" y="488" class="body">repite el paso</text>
+  <text x="956" y="513" class="body">y anota resultado</text>
+
+  <rect x="82" y="590" width="1036" height="84" rx="12" fill="#eef2f7" stroke="#cbd7e6" stroke-width="2"/>
+  <text x="106" y="623" class="cardtitle">Si no se confirma</text>
+  <text x="106" y="650" class="body">Conserva las observaciones, revisa la hipótesis y plantea otra prueba; no acumules cambios sin registrar.</text>
+</svg>
