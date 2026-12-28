@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Observar recursos y almacenamiento en Linux</title>
+  <desc id="desc">Relaciona la observación de procesos y memoria con las capas de dispositivos de bloques, sistemas de archivos, montajes y directorios, junto a los comandos apropiados para cada nivel.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #40506a; }
+      .head { font-size: 19px; font-weight: 700; fill: #fff; }
+      .cardtitle { font-size: 18px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 14px; fill: #40506a; }
+      .tag { font-size: 15px; font-weight: 700; fill: #174b84; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#587294"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#f4f7fb"/>
+  <text x="56" y="58" class="title">Observar recursos y almacenamiento</text>
+  <text x="56" y="88" class="sub">Cada comando mira una capa distinta; reúne medidas antes de proponer una causa.</text>
+
+  <rect x="55" y="122" width="1090" height="190" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <rect x="55" y="122" width="1090" height="48" rx="15" fill="#263b5b"/>
+  <text x="80" y="153" class="head">1 · Actividad y memoria del sistema</text>
+  <rect x="83" y="193" width="445" height="87" rx="12" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="106" y="222" class="cardtitle">Procesos y CPU</text>
+  <text x="106" y="249" class="body">ps: instantánea · top: cambios observables</text>
+  <text x="106" y="270" class="small">Una muestra no establece por sí sola la causa.</text>
+  <rect x="670" y="193" width="445" height="87" rx="12" fill="#e9f5ed" stroke="#b6d7bf" stroke-width="2"/>
+  <text x="693" y="222" class="cardtitle">Memoria y swap</text>
+  <text x="693" y="249" class="body">free -h · revisa available y cachés</text>
+  <text x="693" y="270" class="small">La RAM usada para caché puede recuperarse.</text>
+
+  <rect x="55" y="336" width="1090" height="366" rx="15" fill="#fff" stroke="#cbd7e6" stroke-width="2"/>
+  <rect x="55" y="336" width="1090" height="48" rx="15" fill="#263b5b"/>
+  <text x="80" y="367" class="head">2 · Del dispositivo a una ruta</text>
+
+  <rect x="83" y="421" width="226" height="104" rx="12" fill="#fff4df" stroke="#e1c98d" stroke-width="2"/>
+  <text x="105" y="451" class="cardtitle">Dispositivo</text>
+  <text x="105" y="478" class="body">disco · volumen · partición</text>
+  <text x="105" y="502" class="tag">lsblk</text>
+
+  <line x1="313" y1="473" x2="353" y2="473" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="365" y="421" width="226" height="104" rx="12" fill="#e7f0fc" stroke="#afc4df" stroke-width="2"/>
+  <text x="387" y="451" class="cardtitle">Sistema de archivos</text>
+  <text x="387" y="478" class="body">formatea y organiza</text>
+  <text x="387" y="502" class="tag">df · tipo y espacio</text>
+
+  <line x1="595" y1="473" x2="635" y2="473" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="647" y="421" width="226" height="104" rx="12" fill="#e9f5ed" stroke="#b6d7bf" stroke-width="2"/>
+  <text x="669" y="451" class="cardtitle">Punto de montaje</text>
+  <text x="669" y="478" class="body">ruta donde queda visible</text>
+  <text x="669" y="502" class="tag">findmnt -T RUTA</text>
+
+  <line x1="877" y1="473" x2="917" y2="473" stroke="#587294" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="929" y="421" width="188" height="104" rx="12" fill="#f0eafa" stroke="#cbbbe1" stroke-width="2"/>
+  <text x="951" y="451" class="cardtitle">Directorio</text>
+  <text x="951" y="478" class="body">ruta de interés</text>
+  <text x="951" y="502" class="tag">du -sh RUTA</text>
+
+  <rect x="83" y="564" width="1034" height="92" rx="12" fill="#eef2f7" stroke="#cbd7e6" stroke-width="2"/>
+  <text x="108" y="593" class="cardtitle">Lectura conjunta</text>
+  <text x="108" y="620" class="body">Un dispositivo puede alojar un sistema de archivos, visible desde una ruta al montarlo.</text>
+  <text x="108" y="643" class="small">df responde por el sistema de archivos; du recorre una ruta. Las relaciones no siempre son uno a uno.</text>
+</svg>
