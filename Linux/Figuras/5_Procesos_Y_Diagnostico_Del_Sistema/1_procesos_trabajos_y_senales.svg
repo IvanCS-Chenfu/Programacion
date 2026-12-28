@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Procesos, trabajos de Bash y señales</title>
+  <desc id="desc">Compara el identificador de un trabajo de Bash con el PID de un proceso y muestra el control entre primer plano, detenido y segundo plano, además del efecto de Ctrl+C y SIGTERM.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #40506a; }
+      .head { font-size: 19px; font-weight: 700; fill: #fff; }
+      .cardtitle { font-size: 19px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 14px; fill: #40506a; }
+      .signal { font-size: 14px; font-weight: 700; fill: #174b84; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#526b8b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" fill="#f5f7fb"/>
+  <text x="56" y="58" class="title">Un proceso del sistema y un trabajo de Bash</text>
+  <text x="56" y="90" class="sub">La shell organiza trabajos; el sistema identifica procesos mediante PID.</text>
+
+  <rect x="56" y="122" width="500" height="500" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="56" y="122" width="500" height="54" rx="12" fill="#263a59"/>
+  <text x="80" y="157" class="head">1 · Identificadores distintos</text>
+  <rect x="94" y="207" width="424" height="124" rx="10" fill="#e6effb" stroke="#b8c9df" stroke-width="2"/>
+  <text x="118" y="240" class="cardtitle">Shell interactiva (Bash)</text>
+  <text x="118" y="271" class="body">Tabla de trabajos: [1] sleep 300</text>
+  <text x="118" y="300" class="small">%1 identifica el trabajo dentro de esta shell.</text>
+  <line x1="306" y1="337" x2="306" y2="374" stroke="#526b8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="322" y="361" class="small">lanza y controla</text>
+  <rect x="94" y="390" width="424" height="153" rx="10" fill="#fff7e6" stroke="#dfc98b" stroke-width="2"/>
+  <text x="118" y="426" class="cardtitle">Proceso sleep 300</text>
+  <text x="118" y="459" class="body">Ejemplo: PID 4821 · PPID 4770</text>
+  <text x="118" y="489" class="body">STAT: S (espera interrumpible)</text>
+  <text x="118" y="519" class="small">ps muestra el proceso; $! guarda el PID</text>
+  <text x="94" y="582" class="small">Un trabajo puede incluir una orden o un pipeline con varios procesos.</text>
+
+  <rect x="592" y="122" width="552" height="500" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="592" y="122" width="552" height="54" rx="12" fill="#263a59"/>
+  <text x="616" y="157" class="head">2 · Control y señales</text>
+
+  <rect x="612" y="200" width="148" height="72" rx="10" fill="#e6effb" stroke="#b8c9df" stroke-width="2"/>
+  <text x="630" y="230" class="cardtitle">Foreground</text>
+  <text x="630" y="254" class="small">recibe teclado</text>
+  <rect x="800" y="200" width="148" height="72" rx="10" fill="#f1f3f7" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="832" y="230" class="cardtitle">Detenido</text>
+  <text x="820" y="254" class="small">suspendido, no final</text>
+  <rect x="988" y="200" width="148" height="72" rx="10" fill="#e8f4ec" stroke="#a8ccb2" stroke-width="2"/>
+  <text x="1004" y="230" class="cardtitle">Background</text>
+  <text x="1004" y="254" class="small">shell disponible</text>
+  <line x1="760" y1="219" x2="800" y2="219" stroke="#526b8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="750" y="191" class="signal">Ctrl+Z</text>
+  <text x="750" y="294" class="small">SIGTSTP</text>
+  <line x1="948" y1="219" x2="988" y2="219" stroke="#526b8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="950" y="191" class="signal">bg</text>
+  <text x="950" y="294" class="small">SIGCONT</text>
+  <path d="M1060 302 C1060 342 686 342 686 302" fill="none" stroke="#526b8b" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="850" y="313" class="signal">fg vuelve al primer plano</text>
+
+  <rect x="620" y="360" width="490" height="190" rx="10" fill="#f1f3f7" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="644" y="395" class="cardtitle">Señales y terminación</text>
+  <text x="644" y="431" class="body">Ctrl+C → SIGINT al grupo de procesos foreground.</text>
+  <text x="644" y="465" class="body">kill -TERM PID → solicita terminar y limpiar.</text>
+  <text x="644" y="499" class="body">SIGKILL no se puede manejar: último recurso.</text>
+
+  <rect x="56" y="650" width="1088" height="62" rx="10" fill="#e6effb"/>
+  <text x="80" y="687" class="body">jobs habla de trabajos de la shell; ps y kill trabajan con procesos y PID.</text>
+</svg>
