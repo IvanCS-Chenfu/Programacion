@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">Árbol de directorios y rutas absolutas y relativas</title>
+  <desc id="desc">Un árbol desde la raíz hasta notas.txt. Se marcan dos rutas que llegan al mismo archivo: una absoluta desde la raíz y otra relativa desde el directorio proyecto. También aparece un montaje conceptual bajo mnt/datos.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#425466"/>
+    </marker>
+    <marker id="flecha-azul" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1769aa"/>
+    </marker>
+    <marker id="flecha-verde" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16794b"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #17212b; }
+      .titulo { font-size: 30px; font-weight: 700; }
+      .subtitulo { font-size: 17px; fill: #425466; }
+      .nodo { fill: #f3f6f9; stroke: #425466; stroke-width: 2; }
+      .archivo { fill: #fff3cd; stroke: #8a6500; stroke-width: 2.5; }
+      .etiqueta { font-size: 18px; font-weight: 650; }
+      .pequeno { font-size: 15px; fill: #34495e; }
+      .ruta { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 16px; }
+    </style>
+  </defs>
+  <rect width="1120" height="650" rx="18" fill="#ffffff"/>
+  <text x="52" y="58" class="titulo">Un árbol, dos formas de llegar al mismo archivo</text>
+  <text x="52" y="88" class="subtitulo">El directorio actual determina cómo se interpreta una ruta relativa.</text>
+
+  <!-- Árbol del laboratorio -->
+  <path d="M 125 165 V 214 H 232 V 254 M 232 214 H 405 V 254 M 405 214 H 578 V 254 M 578 214 H 751 V 254 M 751 214 H 924 V 254" fill="none" stroke="#718096" stroke-width="2.5"/>
+  <path d="M 232 294 V 334 M 232 374 V 414 M 232 454 V 494 M 281 514 H 356 M 751 294 V 334" fill="none" stroke="#718096" stroke-width="2.5"/>
+  <rect x="76" y="126" width="98" height="40" rx="10" class="nodo"/><text x="125" y="152" text-anchor="middle" class="etiqueta">/</text>
+  <rect x="183" y="254" width="98" height="40" rx="10" class="nodo"/><text x="232" y="280" text-anchor="middle" class="etiqueta">home</text>
+  <rect x="356" y="254" width="98" height="40" rx="10" class="nodo"/><text x="405" y="280" text-anchor="middle" class="etiqueta">etc</text>
+  <rect x="529" y="254" width="98" height="40" rx="10" class="nodo"/><text x="578" y="280" text-anchor="middle" class="etiqueta">var</text>
+  <rect x="702" y="254" width="98" height="40" rx="10" class="nodo"/><text x="751" y="280" text-anchor="middle" class="etiqueta">mnt</text>
+  <rect x="875" y="254" width="98" height="40" rx="10" class="nodo"/><text x="924" y="280" text-anchor="middle" class="etiqueta">usr</text>
+  <rect x="183" y="334" width="98" height="40" rx="10" class="nodo"/><text x="232" y="360" text-anchor="middle" class="etiqueta">alex</text>
+  <rect x="183" y="414" width="98" height="40" rx="10" class="nodo"/><text x="232" y="440" text-anchor="middle" class="etiqueta">proyecto</text>
+  <rect x="183" y="494" width="98" height="40" rx="10" class="nodo"/><text x="232" y="520" text-anchor="middle" class="etiqueta">docs</text>
+  <rect x="702" y="334" width="98" height="40" rx="10" class="nodo"/><text x="751" y="360" text-anchor="middle" class="etiqueta">datos</text>
+  <rect x="356" y="494" width="112" height="40" rx="10" class="archivo"/><text x="412" y="520" text-anchor="middle" class="etiqueta">notas.txt</text>
+
+  <!-- Trayecto absoluto -->
+  <path d="M 125 168 C 92 214, 92 314, 106 357 C 127 418, 235 465, 345 503" fill="none" stroke="#1769aa" stroke-width="4" stroke-dasharray="9 7" marker-end="url(#flecha-azul)"/>
+  <rect x="815" y="448" width="270" height="70" rx="9" fill="#e8f3fc" stroke="#1769aa" stroke-width="1.5"/>
+  <text x="831" y="471" class="pequeno" font-weight="700">Ruta absoluta desde /</text>
+  <text x="831" y="492" class="ruta" font-size="14">/home/alex/proyecto/</text>
+  <text x="831" y="510" class="ruta" font-size="14">docs/notas.txt</text>
+
+  <!-- Trayecto relativo -->
+  <path d="M 232 454 C 262 466, 320 480, 351 497" fill="none" stroke="#16794b" stroke-width="4" stroke-dasharray="9 7" marker-end="url(#flecha-verde)"/>
+  <rect x="493" y="448" width="218" height="70" rx="9" fill="#e8f6ef" stroke="#16794b" stroke-width="1.5"/>
+  <text x="509" y="472" class="pequeno" font-weight="700">Ruta relativa desde proyecto/</text>
+  <text x="509" y="498" class="ruta">docs/notas.txt</text>
+
+  <!-- Montaje -->
+  <path d="M 751 294 V 331" fill="none" stroke="#425466" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#flecha)"/>
+  <text x="814" y="329" class="pequeno">montaje conceptual</text>
+  <text x="52" y="601" class="pequeno">Los montajes incorporan contenido bajo un directorio del árbol. Este dibujo no realiza ningún montaje.</text>
+</svg>
